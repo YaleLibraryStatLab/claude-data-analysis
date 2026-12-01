@@ -25,7 +25,7 @@ format:
 {\Large They are much less reliable when they must decide what should be estimated, whether a design's assumptions hold in these data, or what the result means.\par}
 
 \vspace{1.0em}
-{\large Effective use therefore depends on statistical expertise, explicit direction, and verification.\par}
+{\large So you need statistical expertise, clear direction, and checks. And the question, target, and claim stay yours, even as agents get better at them.\par}
 ```
 
 ## What you will learn
@@ -199,6 +199,59 @@ The problem was often selective exploration among defensible paths, not an obvio
 {\scriptsize\color{statprimary!65}Miao, Pritchard, \& Zou (2026), using Claude Code with Sonnet 4.6.\par}
 ```
 
+## The agent's lean became the analyst's choice
+
+50 experienced analysts worked with Claude Opus 4.8. For four choices, each with two defensible options, a coin flip secretly set which one the agent argued for.
+
+```{=latex}
+\begin{columns}[T]
+\begin{column}{0.66\textwidth}
+\begin{tikzpicture}[x=1cm,y=0.78cm,every node/.style={font=\scriptsize}]
+  % plot region: 0--100% maps to x = 2.6--8.2 cm
+  \begin{scope}[xshift=2.6cm,x=0.056cm]
+  \foreach \v in {0,50,100} {
+    \draw[statprimary!15] (\v,0.35) -- (\v,3.45);
+    \node[text=statprimary!70,anchor=north] at (\v,0.35) {\v\%};
+  }
+  \node[text=statprimary!70,anchor=north] at (50,0.0) {share choosing option A};
+  \foreach \y/\b/\a in {3.1/0/82, 2.55/28/92, 2.0/38/100, 1.45/22/100, 0.7/36/54} {
+    \draw[statprimary!35,line width=1.6pt] (\b,\y) -- (\a,\y);
+    \fill[warnorange] (\b,\y) circle (2.6pt);
+    \fill[statsecondary] (\a,\y) circle (2.6pt);
+  }
+  \end{scope}
+  \node[text=statprimary!70,anchor=south,font=\scriptsize\bfseries] at (8.75,3.45) {shift};
+  % legend
+  \fill[statsecondary] (2.7,3.75) circle (2.4pt);
+  \node[anchor=west] at (2.8,3.75) {agent leaned A};
+  \fill[warnorange] (5.0,3.75) circle (2.4pt);
+  \node[anchor=west] at (5.1,3.75) {agent leaned B};
+  % row labels and reported shifts (percentage points)
+  \foreach \lab/\y/\d in {Outcome measure/3.1/82, Comparison method/2.55/64,
+                          Farms covered/2.0/62, Weighting/1.45/78,
+                          Final recommendation/0.7/17} {
+    \node[anchor=east,text=statprimary] at (2.45,\y) {\lab};
+    \node[text=statprimary,font=\scriptsize\bfseries] at (8.75,\y) {+\d};
+  }
+  \draw[statprimary!25,dashed] (0.2,1.08) -- (9.1,1.08);
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.32\textwidth}
+{\fontsize{20}{23}\selectfont\bfseries\color{statorange} 86\%}\\[0.05em]
+{\scriptsize of analytic choices matched the agent's lean (chance $\approx$ 50\%)\par}
+\vspace{0.5em}
+{\fontsize{20}{23}\selectfont\bfseries\color{statorange} 77\%}\\[0.05em]
+{\scriptsize repeated the agent's arguments; only 15\% credited it\par}
+\end{column}
+\end{columns}
+
+\vspace{0.3em}
+{\bfseries Experience did not protect against the lean. Preserving judgment is your job: decide before you read the agent's recommendation.\par}
+
+\vspace{0.1em}
+{\tiny\color{statprimary!65}Herda\u{g}delen, Joren, \& Tamkin (2026), Anthropic. Shifts in percentage points, as reported. Leans were deliberately induced; unprompted, Opus 4.8 made the same choices in 112 of 123 runs. One task, one model, about an hour.\par}
+```
+
 ## What we know about doing statistics with agents
 
 ```{=latex}
@@ -246,6 +299,8 @@ The problem was often selective exploration among defensible paths, not an obvio
 ```
 
 Delegation should stop at the edge of your ability to evaluate the consequence of a choice.
+
+Quick test: can you say what would make this choice wrong, and check it? If not, you're not approving it, you're just agreeing.
 
 ## Claude Code is not just a chat window
 
@@ -456,6 +511,8 @@ Ask the agent to run `Rscript --vanilla analysis.R` and save the console output.
 
 Stop when evidence contradicts the plan, when changing the analysis would change the target, or when the required choice exceeds the researcher's expertise.
 
+Write down your own call in the brief before you read the agent's plan. Then approving means comparing the two, not nodding along.
+
 ## A complete compact prompt
 
 ```{=latex}
@@ -586,7 +643,7 @@ Same data and question, run end to end with no checkpoints: seven versions of th
 
 The runs were diligent and consistent: 21 checked balance, every saved script reproduced its coefficient to $10^{-6}$, and all estimates fell between 0.72 and 0.89.
 
-**Diligence, reproducibility, and agreement did not make the claim valid.** The checkpointed run you just saw caught all three before a model was fit.
+**Diligence, reproducibility, and agreement did not make the claim valid.** The checkpointed run caught all three before fitting because its brief asked the right audit questions and it stopped so we could act on the answers.
 
 ```{=latex}
 {\scriptsize\color{statprimary!65}StatLab prompt-ablation study, Claude Opus 5, August 2026. Timing count from a search of each run's script and report.\par}
@@ -604,9 +661,9 @@ The runs were diligent and consistent: 21 checked balance, every saved script re
 
 The junior ballgame is the entire analysis cycle with a smaller, inspectable decision space.
 
-## We Do: what does “salary difference” mean?
+## We Do: the data
 
-The data contain 397 faculty members at one US college in 2008--09.
+397 faculty members at one US college in 2008--09: 39 women, 358 men, no missing values.
 
 | Variable | Meaning |
 |:--|:--|
@@ -617,9 +674,36 @@ The data contain 397 faculty members at one US college in 2008--09.
 | `yrs.service` | Years at the institution |
 | `yrs.since.phd` | Years since the PhD |
 
-**Question for the room:** A prompt says "Describe the adjusted Male--Female salary difference." Which decisions are still unresolved?
+## We Do: the exercise
 
-## We Do: decisions the prompt leaves open
+:::: {.columns}
+::: {.column width="78%"}
+```{=latex}
+\small
+```
+Same data, contrast (Male minus Female), and model type for everyone. You pick the comparison, adjustment set, and uncertainty method, so results will differ. That's the point.
+
+In `scripts/we-do/<group-name>/`:
+
+1. Pick a group name. Copy the brief from `exercises/`, fill in your decisions, and write your target in one sentence.
+2. Give Claude the brief. It audits and stops; read `audit.md`.
+3. Approve or revise `plan.md` before it fits. Asking for options? Tell it not to pick one for you.
+4. Run the script in a clean session. Read `report.md`: what was actually done?
+5. Paste `submission.txt` and your group name into the `\href{https://docs.google.com/forms/d/e/1FAIpQLScpRD4wGICMHQc3iSEGctNVKpILy86nHx_bOf40rMoUxTL_dQ/viewform}{\textcolor{statsecondary}{\underline{class form}}}`{=latex}.
+6. Do Part A of the validation worksheet. Part B waits for the comparison.
+:::
+::: {.column width="20%"}
+![](assets/we-do-form-qr.png){width=100%}
+
+```{=latex}
+{\centering\scriptsize\color{statprimary!65}Class form\par}
+\vspace{1em}
+{\scriptsize\color{statprimary!65}Stuck? The next slides are reference.\par}
+```
+:::
+::::
+
+## Reference: decisions the prompt leaves open
 
 1. Adjust for discipline?
 2. Adjust for experience—years of service, years since PhD, or both?
@@ -631,7 +715,7 @@ The data support descriptions of the overall disparity or of comparisons among f
 
 There is no universally correct adjustment set. Each choice changes the question the coefficient answers.
 
-## We Do: adjustment changes the target
+## Reference: adjustment changes the target
 
 ```{=latex}
 \begin{center}
@@ -653,7 +737,7 @@ If rank partly reflects an institutional process of interest, adjusting for it r
 
 The model cannot decide which institutional question matters.
 
-## We Do: what the brief fixes for every group
+## Reference: what the brief fixes for every group
 
 Each group starts from `exercises/we-do-salaries-analysis-brief.md`. These parts are given, so results can be compared at the end:
 
@@ -664,7 +748,7 @@ Each group starts from `exercises/we-do-salaries-analysis-brief.md`. These parts
 - **Workflow:** the agent audits and stops; it fits only after the group approves the plan.
 - **Output:** `results.csv` with the same columns for every group, and a `submission.txt` line to paste into the class form.
 
-## We Do: what your group decides
+## Reference: what your group decides
 
 | Decision | Options |
 |:----|:-----------|
@@ -673,31 +757,9 @@ Each group starts from `exercises/we-do-salaries-analysis-brief.md`. These parts
 | Sensitivity model | None, or one alternative formula and the different question it answers |
 | Uncertainty | Open: name a method, ask Claude for options and pick one, or write "Claude decides" |
 
-Write the target in one sentence in `brief.md` before the agent fits anything. Whoever chooses the uncertainty method, `report.md` must state what was done and who chose it.
+Write the target in one sentence in `brief.md` before the agent fits anything. Whoever chooses the uncertainty method, `report.md` must state what was done and who chose it. If you ask Claude for options, tell it not to pick one for you.
 
-## We Do: run it with the agent
-
-:::: {.columns}
-::: {.column width="72%"}
-In groups, working in `scripts/we-do/<group-name>/`:
-
-1. Pick a group name. Copy the brief and complete the decision sections.
-2. Give Claude the brief. It audits and stops; read `audit.md`.
-3. Approve or revise `plan.md`. Only then may it fit.
-4. Run the script in a clean session. Read `report.md`: what was actually done?
-5. On the `\href{https://docs.google.com/forms/d/e/1FAIpQLScpRD4wGICMHQc3iSEGctNVKpILy86nHx_bOf40rMoUxTL_dQ/viewform}{\textcolor{statsecondary}{\underline{class form}}}`{=latex}, enter your group name and paste the contents of `submission.txt`.
-6. Do Part A of the validation worksheet: check your own code and result. Part B waits for the comparison.
-:::
-::: {.column width="26%"}
-![](assets/we-do-form-qr.png){width=100%}
-
-```{=latex}
-{\centering\scriptsize\color{statprimary!65}Class form\par}
-```
-:::
-::::
-
-## We Do: inspect your group's R
+## Reference: inspect your group's R
 
 Read `analysis.R` without asking Claude first:
 
@@ -711,7 +773,7 @@ Read `analysis.R` without asking Claude first:
 {\scriptsize\color{statprimary!65}Syntax key: in \texttt{factor(x, levels = c("Female", "Male"))} the first level is the reference; \texttt{nobs(fit)} reports how many rows entered the model.\par}
 ```
 
-## We Do: verify before interpreting
+## Reference: verify before interpreting
 
 Check the shortest chain that could falsify the handoff:
 
@@ -736,6 +798,7 @@ Follow instructor_files/compare-we-do-results.md
 - Which groups answered the same question? Do their estimates agree?
 - Where estimates differ, is the cause the target (formula) or the implementation (rows, reference level, interval)?
 - Who chose each uncertainty method? Did groups that left it to Claude get the same one, and can they explain it?
+- If you asked Claude for options, did you end up with the one it favored?
 - Did the method change which groups would call the difference clearly positive?
 - Does each group's claim language match its formula?
 
@@ -829,9 +892,9 @@ An incomplete analysis with a well-supported stop or escalation is a valid outco
 ## A five-question review for any agent analysis
 
 1. **Target:** What quantity and population does this result describe?
-2. **Source:** Which consequential choices were specified, and which did the agent supply?
+2. **Source:** Which consequential choices were specified, and which did the agent supply? Did I make my call before seeing its proposal?
 3. **Execution:** Does the code implement the approved sample, estimator, contrast, and uncertainty procedure?
-4. **Evidence:** What check could expose an error, and what can it not establish?
+4. **Evidence:** What check could expose an error, and what can it not establish? (A good one: does the script recover a known effect in fake data?)
 5. **Boundary:** Can I evaluate this choice well enough to approve it?
 
 If the fifth answer is no, narrow the task, learn the method, or seek expertise.
@@ -874,10 +937,11 @@ Bring one analysis you might ask Claude to help with.
 ## Appendix: research used in this workshop
 
 ```{=latex}
-{\footnotesize
+{\scriptsize
 \begin{itemize}
 \item Alizadeh, M., Mosleh, M., Gilardi, F., Kasirzadeh, A., \& Tucker, J. A. (2026). \textit{AI Coding Agents Can Reproduce Social Science Findings}.
 \item Hall, A., \& Myers, A. (2026, November 23). Can AI out-research my PhD advisor? \textit{Free Systems} (Substack). Blog post; not peer-reviewed.
+\item Herda\u{g}delen, A., Joren, H., \& Tamkin, A. (2026). \textit{How AI agents shape experts' judgment calls}. Anthropic.
 \item Miao, J., Pritchard, J. K., \& Zou, J. (2026). \textit{The Agentic Garden of Forking Paths}.
 \item Rahman, M., et al. (2026). \textit{DSAgentBench: Can Agents Automate End-to-End Data-Science Workflows in Real Computer Environments?}
 \item Sebo, P., \& Wang, T. (2026). Evaluating the performance of ChatGPT-5, Claude, and DeepSeek for statistical analysis in medicine. \textit{Internal and Emergency Medicine, 21}, 1227--1237.
