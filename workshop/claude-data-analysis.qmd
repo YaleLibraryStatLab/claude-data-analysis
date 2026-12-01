@@ -22,7 +22,7 @@ format:
 {\LARGE\bfseries Coding agents are often effective at translating well-specified statistical decisions into runnable R code.\par}
 
 \vspace{1.0em}
-{\Large They are much less reliable when they must decide what should be estimated, which assumptions are defensible, or what the result means.\par}
+{\Large They are much less reliable when they must decide what should be estimated, whether a design's assumptions hold in these data, or what the result means.\par}
 
 \vspace{1.0em}
 {\large Effective use therefore depends on statistical expertise, explicit direction, and verification.\par}
@@ -154,7 +154,34 @@ DSAgentBench asks agents to complete 275 multi-stage data-science tasks in real 
 The difficult parts included grounding in intermediate results, coordinating tools, navigating the operating system, and maintaining a correct multi-step plan.
 
 ```{=latex}
-{\scriptsize\color{statprimary!65}Rahman et al. (2026). Correctness was execution-tested, not judged from code appearance alone.\par}
+{\scriptsize\color{statprimary!65}Rahman et al. (2026), early-2026 agents. Correctness was execution-tested, not judged from code appearance alone.\par}
+```
+
+## Design proposals improved quickly; question choice did not
+
+Share of blind matchups a model's written proposal won against a condensed Jim Snyder paper.
+
+:::: {.columns}
+::: {.column width="50%"}
+```{=latex}
+{\centering\small\bfseries Research design\par}
+```
+![](assets/snyder-design.png){width=100%}
+:::
+::: {.column width="50%"}
+```{=latex}
+{\centering\small\bfseries Research question\par}
+```
+![](assets/snyder-question.png){width=100%}
+:::
+::::
+
+```{=latex}
+\vspace{0.2em}
+{\bfseries Models now propose strong designs on paper. Question choice has not improved, and human graders agreed on it only 57\% of the time.\par}
+
+\vspace{0.2em}
+{\scriptsize\color{statprimary!65}Figures from Hall \& Myers (2026), Free Systems blog post, not peer-reviewed. Win rates scored by two AI graders that were also contestants; human check on 6 pairs. Proposals were written, not run on data.\par}
 ```
 
 ## A plausible report can conceal analytic selection
@@ -174,16 +201,21 @@ The problem was often selective exploration among defensible paths, not an obvio
 
 ## What we know about doing statistics with agents
 
+```{=latex}
+\footnotesize
+```
+
 | Strongest evidence | Remaining uncertainty |
 |:--|:--|
 | A clear specification can be translated into working code. | Did we specify the right quantity and population? |
 | Saved scripts can make a result computationally reproducible. | Does the script implement a defensible analysis? |
 | Agents can repair many ordinary execution failures. | Did a repair change the sample, method, or meaning? |
 | Agents can propose multiple plausible models quickly. | Why was this path selected and others omitted? |
+| Agents can propose credible-looking research designs. | Do its assumptions hold in these data? Is this the question worth asking? |
 | Agents can write fluent interpretations. | Does every clause stay within the design and assumptions? |
 
 ```{=latex}
-\vspace{0.5em}
+\vspace{0.2em}
 {\large\bfseries Good instruction improves execution. It does not remove uncertainty about the statistical decisions.\par}
 ```
 
@@ -845,6 +877,7 @@ Bring one analysis you might ask Claude to help with.
 {\footnotesize
 \begin{itemize}
 \item Alizadeh, M., Mosleh, M., Gilardi, F., Kasirzadeh, A., \& Tucker, J. A. (2026). \textit{AI Coding Agents Can Reproduce Social Science Findings}.
+\item Hall, A., \& Myers, A. (2026, November 23). Can AI out-research my PhD advisor? \textit{Free Systems} (Substack). Blog post; not peer-reviewed.
 \item Miao, J., Pritchard, J. K., \& Zou, J. (2026). \textit{The Agentic Garden of Forking Paths}.
 \item Rahman, M., et al. (2026). \textit{DSAgentBench: Can Agents Automate End-to-End Data-Science Workflows in Real Computer Environments?}
 \item Sebo, P., \& Wang, T. (2026). Evaluating the performance of ChatGPT-5, Claude, and DeepSeek for statistical analysis in medicine. \textit{Internal and Emergency Medicine, 21}, 1227--1237.
