@@ -45,9 +45,8 @@ By the end of the workshop, you should be able to:
 The objective is not to avoid learning R or statistics. It is to use an agent without surrendering the decisions that make an analysis meaningful.
 ```
 
-## What research evaluates
+## Can an AI do statistical research?
 
-"Can an LLM do statistics?" combines several different tasks.
 
 | Task | What success means |
 |:--|:--|
